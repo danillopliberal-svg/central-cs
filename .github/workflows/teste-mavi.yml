@@ -1,0 +1,43 @@
+# Teste da chave da Mavi: chama a API e mostra só o código de resposta e a quantidade de registros.
+# Não imprime a chave nem dados de pacientes.
+name: Teste chave Mavi
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - name: Testar a chave na API da Mavi
+        env:
+          MAVI_API_TOKEN: ${{ secrets.MAVI_API_TOKEN }}
+        run: |
+          node <<'JS'
+          const T = (process.env.MAVI_API_TOKEN || "").trim();
+          console.log("Chave presente:", T.length > 0, "| tamanho:", T.length, "| formato:", T.startsWith("{") ? "JSON" : /^[\w-]+\.[\w-]+\.[\w-]+$/.test(T) ? "JWT" : "texto");
+          const BASE = "https://api.iamavi.com.br";
+          const TENANT = "6e177848-32e0-48ec-a20c-88a93e9fe192";
+          const formas = {};
+          if (T.startsWith("{")) {
+            try { const j = JSON.parse(T); console.log("Campos no JSON:", Object.keys(j).join(", ")); formas.json = j; } catch (e) { console.log("JSON inválido"); }
+          } else {
+            formas.bearer = { Authorization: "Bearer " + T };
+            formas.token = { Authorization: "Token " + T };
+            formas.x_api_key = { "X-API-Key": T };
+            formas.access_token = { "access-token": T };
+          }
+          const tam = j => Array.isArray(j) ? j.length : j && typeof j === "object" ? Object.fromEntries(Object.entries(j).map(([k, v]) => [k, Array.isArray(v) ? v.length : typeof v])) : typeof j;
+          (async () => {
+            for (const [nome, h] of Object.entries(formas)) {
+              for (const path of ["/api/v1/admin/tenants", "/api/v1/dashboard/report"]) {
+                try {
+                  const r = await fetch(BASE + path, { headers: { Accept: "application/json", "X-Tenant-ID": TENANT, ...h } });
+                  let info = "";
+                  if (r.ok) { try { info = JSON.stringify(tam(await r.json())); } catch (e) { info = "(resposta não é JSON)"; } }
+                  console.log(`[${nome}] ${path} -> HTTP ${r.status} ${info}`);
+                } catch (e) { console.log(`[${nome}] ${path} -> erro ${String(e).slice(0, 80)}`); }
+              }
+            }
+          })();
+          JS
