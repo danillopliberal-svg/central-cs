@@ -1,7 +1,12 @@
-# Teste da chave da Mavi: chama a API e mostra só o código de resposta e a quantidade de registros.
-# Não imprime a chave nem dados de pacientes.
+# Teste da API Central CS da Mavi (manual). O log é público: mostra só códigos HTTP,
+# quantidade de clínicas e nomes de campos. Nada de chave, nomes de clínicas ou números.
 name: Teste chave Mavi
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      data:
+        description: "Dia encerrado para testar (AAAA-MM-DD)"
+        default: "2026-11-29"
 permissions:
   contents: read
 jobs:
@@ -9,35 +14,28 @@ jobs:
     runs-on: ubuntu-latest
     environment: github-pages
     steps:
-      - name: Testar a chave na API da Mavi
+      - name: Testar a API Central CS
         env:
           MAVI_API_TOKEN: ${{ secrets.MAVI_API_TOKEN }}
+          DIA: ${{ inputs.data }}
         run: |
           node <<'JS'
-          const T = (process.env.MAVI_API_TOKEN || "").trim();
-          console.log("Chave presente:", T.length > 0, "| tamanho:", T.length, "| formato:", T.startsWith("{") ? "JSON" : /^[\w-]+\.[\w-]+\.[\w-]+$/.test(T) ? "JWT" : "texto");
+          const T = (process.env.MAVI_API_TOKEN || "").trim(), D = process.env.DIA || "2026-11-29";
           const BASE = "https://api.iamavi.com.br";
-          const TENANT = "6e177848-32e0-48ec-a20c-88a93e9fe192";
-          const formas = {};
-          if (T.startsWith("{")) {
-            try { const j = JSON.parse(T); console.log("Campos no JSON:", Object.keys(j).join(", ")); formas.json = j; } catch (e) { console.log("JSON inválido"); }
-          } else {
-            formas.bearer = { Authorization: "Bearer " + T };
-            formas.token = { Authorization: "Token " + T };
-            formas.x_api_key = { "X-API-Key": T };
-            formas.access_token = { "access-token": T };
-          }
-          const tam = j => Array.isArray(j) ? j.length : j && typeof j === "object" ? Object.fromEntries(Object.entries(j).map(([k, v]) => [k, Array.isArray(v) ? v.length : typeof v])) : typeof j;
+          const H = { Accept: "application/json", Authorization: "Bearer " + T };
+          const forma = (v, d = 0) => d > 2 ? typeof v : Array.isArray(v) ? (v.length ? [forma(v[0], d + 1)] : []) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).map(k => [k, forma(v[k], d + 1)])) : typeof v;
           (async () => {
-            for (const [nome, h] of Object.entries(formas)) {
-              for (const path of ["/api/v1/admin/tenants", "/api/v1/dashboard/report"]) {
-                try {
-                  const r = await fetch(BASE + path, { headers: { Accept: "application/json", "X-Tenant-ID": TENANT, ...h } });
-                  let info = "";
-                  if (r.ok) { try { info = JSON.stringify(tam(await r.json())); } catch (e) { info = "(resposta não é JSON)"; } }
-                  console.log(`[${nome}] ${path} -> HTTP ${r.status} ${info}`);
-                } catch (e) { console.log(`[${nome}] ${path} -> erro ${String(e).slice(0, 80)}`); }
-              }
-            }
-          })();
+            console.log("Chave presente:", T.length > 0, "| tamanho:", T.length);
+            const r = await fetch(`${BASE}/api/v1/central_cs/report?from=${D}&to=${D}`, { headers: H });
+            console.log("report ->", r.status, r.headers.get("retry-after") ? "retry-after " + r.headers.get("retry-after") : "");
+            if (!r.ok) return;
+            const j = await r.json();
+            const cl = j.clinics || [];
+            console.log("timezone:", j.timezone, "| from/to:", j.from, j.to, "| clínicas:", cl.length);
+            console.log("estrutura de uma clínica:", JSON.stringify(cl.length ? forma(cl[0]) : null));
+            if (!cl.length) return;
+            const m = await fetch(`${BASE}/api/v1/central_cs/clinics/${cl[0].clinic_id}/messages?from=${D}&to=${D}&limit=5`, { headers: H });
+            console.log("messages ->", m.status);
+            if (m.ok) { const mj = await m.json(); console.log("estrutura messages:", JSON.stringify({ campos: Object.keys(mj), qtd: (mj.messages || []).length, tem_next_after: mj.next_after != null, campos_msg: mj.messages && mj.messages[0] ? Object.keys(mj.messages[0]) : [] })); }
+          })().catch(e => { console.log("erro:", String(e).slice(0, 100)); process.exit(1); });
           JS
