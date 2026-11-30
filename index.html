@@ -495,6 +495,16 @@ details.sec .prose{border:0;border-top:1px solid var(--line);border-radius:0 0 v
 .ren-form summary{cursor:pointer;font-weight:600;color:var(--accent)}
 .ffunil textarea,.ffunil select{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);resize:vertical}
 @media (max-width:760px){.ren-conta{grid-template-columns:repeat(2,minmax(0,1fr))}.ren{margin:12px 10px}}
+.btn.btn-sg{display:inline-flex;align-items:center;gap:7px}
+.sg-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--accent);flex:none}
+.sg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px}
+.sg-grid>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sg-grid strong{font-size:17px}
+.sg-grid p{margin:0;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+.sg-links{display:flex;flex-wrap:wrap;gap:10px}
+.sg-links .btn{padding:10px 16px;border-radius:12px;font-weight:600}
+.us-box details summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--accent)}
+@media (max-width: 560px){ .sg-grid{grid-template-columns:minmax(0,1fr)} }
 .acesso{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 16px;background:var(--panel);display:flex;flex-direction:column;gap:10px}
 .acesso .ac-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .acesso .ac-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.4fr);gap:10px 18px}
@@ -570,7 +580,7 @@ details.sec .prose{border:0;border-top:1px solid var(--line);border-radius:0 0 v
   try { var t = localStorage.getItem("cs-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch(_){}
   var f = document.getElementById("gate-form"), inp = document.getElementById("gate-pass"), err = document.getElementById("gate-err"), btn = f.querySelector("button"), lem = document.getElementById("gate-lem");
   async function abrir(pass){
-    var r = await fetch("data.enc?v=202611301640", {cache: "no-store"}); if (!r.ok) throw new Error("rede");
+    var r = await fetch("data.enc?v=202611301650", {cache: "no-store"}); if (!r.ok) throw new Error("rede");
     var buf = new Uint8Array(await r.arrayBuffer());
     var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
     var key = await crypto.subtle.deriveKey({name: "PBKDF2", salt: buf.slice(0, 16), iterations: 310000, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
