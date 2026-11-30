@@ -1,0 +1,41 @@
+# Coleta da Mavi para a Central CS. Por enquanto só manual; o agendamento diário
+# será ligado depois da conferência com a Análise Mavi e CRC.
+name: Coleta Mavi
+on:
+  workflow_dispatch:
+    inputs:
+      de:
+        description: "Data inicial (AAAA-MM-DD). Vazio = dia 1 do mês de ontem"
+        required: false
+      ate:
+        description: "Data final (AAAA-MM-DD). Vazio = ontem"
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: coleta-mavi
+  cancel-in-progress: false
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Coletar e atualizar data.enc
+        env:
+          MAVI_API_TOKEN: ${{ secrets.MAVI_API_TOKEN }}
+          CENTRAL_SENHA: ${{ secrets.CENTRAL_SENHA }}
+          DE: ${{ inputs.de }}
+          ATE: ${{ inputs.ate }}
+        run: node scripts/coleta-mavi.mjs
+      - name: Publicar
+        run: |
+          if git diff --quiet -- data.enc; then echo "Sem mudanças."; exit 0; fi
+          git config user.name "Coleta Mavi"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.enc
+          git commit -m "Coleta Mavi $(date -u +%Y-%m-%d)"
+          git push
