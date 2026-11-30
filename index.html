@@ -8,46 +8,52 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: app shell, carteira de clientes fixa à esquerda, painel ou funil do cliente à direita; no celular a lista vira um bloco recolhível no topo */
 :root{
-  --bg:#f3f5f7; --panel:#ffffff; --ink:#18212b; --muted:#5d6b78; --line:#dde3e9; --soft:#eaeef2;
-  --accent:#1f6f8b; --accent-ink:#ffffff; --accent-soft:#e1eff4;
-  --ok:#1f9d55; --ok-soft:#e3f5ea; --warn:#c98a00; --warn-soft:#fbf1d6; --bad:#d23c3c; --bad-soft:#fbe4e4;
-  --exit:#2b2f36; --exit-soft:#e4e6ea; --none:#8a96a3; --none-soft:#eef1f4;
-  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --r:10px;
-  --fun1:#14287a; --fun2:#2c4eb0; --fun3:#3f6fd1; --fun4:#4b8ac6; --fun5:#f2cc4a;
+  /* Identidade InSite: verde neon #03FC96 sobre azul quase preto #020B14, tipografia Lexend */
+  --bg:#f2f6f5; --panel:#ffffff; --ink:#07131f; --muted:#526474; --line:#d9e3e0; --soft:#e9f0ee;
+  --accent:#008f56; --accent-ink:#ffffff; --accent-soft:#dcf5ea; --brand:#03fc96; --brand-ink:#02140c; --brand-bg:#020b14;
+  --ok:#12a15e; --ok-soft:#dff4e9; --warn:#c48a00; --warn-soft:#fbf0d4; --bad:#d63b4a; --bad-soft:#fbe3e6;
+  --exit:#2b2f36; --exit-soft:#e4e6ea; --none:#8796a3; --none-soft:#edf1f3;
+  --f-display:"Lexend", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:12px; --glow:none;
+  --fun1:#0b5c45; --fun2:#0d8460; --fun3:#10b07c; --fun4:#03d985; --fun5:#f2b83a;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f151b; --panel:#161e26; --ink:#e6edf3; --muted:#93a1ae; --line:#26323d; --soft:#1d2731;
-  --accent:#5fb4d2; --accent-ink:#0b1217; --accent-soft:#16303b;
-  --ok:#46c27a; --ok-soft:#14301f; --warn:#e3b23c; --warn-soft:#33290f; --bad:#ef6a6a; --bad-soft:#3a1a1c;
-  --exit:#c9ced6; --exit-soft:#2a3038; --none:#7d8a97; --none-soft:#1f2831; color-scheme:dark}}
+  --bg:#020b14; --panel:#07131f; --ink:#eaf3f7; --muted:#8ca2b4; --line:#14283a; --soft:#0b1b2a;
+  --accent:#03fc96; --accent-ink:#02140c; --accent-soft:#073229;
+  --ok:#22d67e; --ok-soft:#0a2a20; --warn:#f5b83d; --warn-soft:#2e240c; --bad:#ff5a6a; --bad-soft:#36141b;
+  --exit:#c9ced6; --exit-soft:#1c2733; --none:#7b8f9f; --none-soft:#0f1f2d; color-scheme:dark;
+  --glow:radial-gradient(900px 420px at 0% -10%, rgba(3,252,150,.07), transparent 65%);
+  --fun1:#0a5d45; --fun2:#0c8a62; --fun3:#0fbf84; --fun4:#03fc96; --fun5:#f5b83d}}
 :root[data-theme="dark"]{
-  --bg:#0f151b; --panel:#161e26; --ink:#e6edf3; --muted:#93a1ae; --line:#26323d; --soft:#1d2731;
-  --accent:#5fb4d2; --accent-ink:#0b1217; --accent-soft:#16303b;
-  --ok:#46c27a; --ok-soft:#14301f; --warn:#e3b23c; --warn-soft:#33290f; --bad:#ef6a6a; --bad-soft:#3a1a1c;
-  --exit:#c9ced6; --exit-soft:#2a3038; --none:#7d8a97; --none-soft:#1f2831; color-scheme:dark}
+  --bg:#020b14; --panel:#07131f; --ink:#eaf3f7; --muted:#8ca2b4; --line:#14283a; --soft:#0b1b2a;
+  --accent:#03fc96; --accent-ink:#02140c; --accent-soft:#073229;
+  --ok:#22d67e; --ok-soft:#0a2a20; --warn:#f5b83d; --warn-soft:#2e240c; --bad:#ff5a6a; --bad-soft:#36141b;
+  --exit:#c9ced6; --exit-soft:#1c2733; --none:#7b8f9f; --none-soft:#0f1f2d; color-scheme:dark;
+  --glow:radial-gradient(900px 420px at 0% -10%, rgba(3,252,150,.07), transparent 65%);
+  --fun1:#0a5d45; --fun2:#0c8a62; --fun3:#0fbf84; --fun4:#03fc96; --fun5:#f5b83d}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+body{background:var(--glow),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
 button,input,select{font:inherit;color:inherit}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.015em}
 .label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
 
 .app{display:grid;grid-template-columns:320px minmax(0,1fr);height:100%}
 .side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 .brand{display:flex;align-items:center;gap:10px;padding:18px 16px 14px max(16px,env(safe-area-inset-left,0px))}
-.mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:13px}
-.brand h1{font-size:17px}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--brand-bg);color:var(--brand);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:13px;box-shadow:0 0 0 1px rgba(3,252,150,.25),0 0 18px rgba(3,252,150,.18);flex:none}
+.mark svg{width:72%;height:72%}
+.brand h1{font-size:18px;font-weight:800;letter-spacing:-.02em}
 .brand small{display:block;color:var(--muted);font-size:12px}
 .nav-ov{margin:0 12px 10px max(12px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:none;cursor:pointer;text-align:left;width:calc(100% - 24px)}
-.nav-ov[aria-current="true"]{background:var(--accent-soft);border-color:transparent;color:var(--ink);font-weight:600}
+.nav-ov[aria-current="true"]{background:var(--accent-soft);border-color:transparent;color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--accent)}
 .sidenav{display:flex;flex-direction:column;gap:2px}
 .sidenav{padding-bottom:12px}
 .sidenav .nav-ov{border-color:transparent;margin-bottom:0}
@@ -177,17 +183,20 @@ h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;text-wrap:balance
 .main{overflow:auto;min-width:0}
 .wrap{max-width:1120px;margin:0 auto;padding-block:24px 48px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
-.head h2{font-size:26px}
+.head h2{font-size:28px;font-weight:800;letter-spacing:-.025em}
 .head p{margin:4px 0 0;color:var(--muted)}
 .btn{border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:13px}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn.primary:hover{filter:brightness(1.06);box-shadow:0 0 0 3px var(--accent-soft)}
+.btn:hover{border-color:var(--accent)}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .card h3{font-size:15px;margin-bottom:12px}
 
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:4px;cursor:pointer;text-align:left}
-.kpi .v{font-family:var(--f-display);font-size:32px;font-weight:700;line-height:1}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:4px;cursor:pointer;text-align:left;transition:border-color .15s,box-shadow .15s}
+.kpi:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.kpi .v{font-family:var(--f-display);font-size:32px;font-weight:800;line-height:1;letter-spacing:-.02em}
 .kpi .s{font-size:12px;color:var(--muted)}
 .kpi.k-verde{border-top:3px solid var(--ok)} .kpi.k-amarelo{border-top:3px solid var(--warn)}
 .kpi.k-vermelho{border-top:3px solid var(--bad)} .kpi.k-saida{border-top:3px solid var(--exit)} .kpi.k-total{border-top:3px solid var(--accent)}
@@ -557,21 +566,21 @@ details.sec .prose{border:0;border-top:1px solid var(--line);border-radius:0 0 v
 </style>
 
 <style>
-.gate{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--bg)}
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
 .gate form{width:100%;max-width:360px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.gate .mark{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:700;background:var(--accent);color:#fff}
+.gate .mark{width:48px;height:48px}
 .gate h1{margin:0;font-size:20px}
 .gate p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.45}
 .gate input[type=password]{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .gate label.lem{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
-.gate button{font:inherit;font-weight:600;padding:10px 12px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+.gate button{font:inherit;font-weight:600;padding:10px 12px;border-radius:8px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .gate button:disabled{opacity:.6;cursor:wait}
 .gate .err{color:var(--bad, #c0392b);font-size:13px;min-height:18px}
 </style>
 </head>
 <body>
 <div class="gate" id="gate"><form id="gate-form" autocomplete="on">
-  <div class="mark">CS</div>
+  <div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12.5 6v21M19.5 5v21M6 12.5h21M5 19.5h21"/><circle cx="12.5" cy="4.2" r="1.9" fill="currentColor" stroke="none"/><circle cx="19.5" cy="27.8" r="1.9" fill="currentColor" stroke="none"/><circle cx="3.3" cy="19.5" r="1.9" fill="currentColor" stroke="none"/><circle cx="28.7" cy="12.5" r="1.9" fill="currentColor" stroke="none"/></svg></div>
   <h1>Central CS</h1>
   <p>Área restrita da equipe de CS. Digite a senha para abrir.</p>
   <input type="text" name="username" value="central-cs" autocomplete="username" hidden>
@@ -587,7 +596,7 @@ details.sec .prose{border:0;border-top:1px solid var(--line);border-radius:0 0 v
   try { var t = localStorage.getItem("cs-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch(_){}
   var f = document.getElementById("gate-form"), inp = document.getElementById("gate-pass"), err = document.getElementById("gate-err"), btn = f.querySelector("button"), lem = document.getElementById("gate-lem");
   async function abrir(pass){
-    var r = await fetch("data.enc?v=202611301703", {cache: "no-store"}); if (!r.ok) throw new Error("rede");
+    var r = await fetch("data.enc?v=202611301728", {cache: "no-store"}); if (!r.ok) throw new Error("rede");
     var buf = new Uint8Array(await r.arrayBuffer());
     var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
     var key = await crypto.subtle.deriveKey({name: "PBKDF2", salt: buf.slice(0, 16), iterations: 310000, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
