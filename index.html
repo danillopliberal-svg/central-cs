@@ -516,6 +516,10 @@ details.sec .prose{border:0;border-top:1px solid var(--line);border-radius:0 0 v
 .btn-del:disabled{opacity:.5;cursor:default}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .periodo-bar{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dlt{font-size:12px;font-weight:700;margin-left:8px;white-space:nowrap}
+.dlt.up{color:var(--ok)} .dlt.down{color:var(--bad)} .dlt.eq{color:var(--muted)}
+.periodo-cmp{display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer}
+.rk-pista{margin-top:14px}
 .periodo-btn{display:inline-flex;align-items:center;gap:8px}
 .periodo-btn.ativo{border-color:var(--accent);color:var(--accent)}
 .periodo-btn b{color:var(--ink)}
@@ -715,7 +719,7 @@ details.sec .prose{border:0;border-top:1px solid var(--line);border-radius:0 0 v
   try { var t = localStorage.getItem("cs-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch(_){}
   var f = document.getElementById("gate-form"), inp = document.getElementById("gate-pass"), err = document.getElementById("gate-err"), btn = f.querySelector("button"), lem = document.getElementById("gate-lem");
   async function abrir(pass){
-    var r = await fetch("data.enc?v=202612011333", {cache: "no-store"}); if (!r.ok) throw new Error("rede");
+    var r = await fetch("data.enc?v=202612011350", {cache: "no-store"}); if (!r.ok) throw new Error("rede");
     var buf = new Uint8Array(await r.arrayBuffer());
     var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
     var key = await crypto.subtle.deriveKey({name: "PBKDF2", salt: buf.slice(0, 16), iterations: 310000, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
