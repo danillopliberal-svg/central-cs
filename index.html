@@ -526,10 +526,25 @@ details.sec .prose{border:0;border-top:1px solid var(--line);border-radius:0 0 v
 .qual-res{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin:6px 0 10px}
 .qual-res b{color:var(--ink)}
 .q-mk .et-bar span{background:var(--warn)} .q-cm .et-bar span{background:var(--accent)} .q-ou .et-bar span{background:var(--none)}
+.tk-leg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tk-lq{border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:10px 12px;background:var(--panel);display:flex;flex-direction:column;gap:2px}
+.tk-lq b{font-family:var(--f-display);font-size:16px}
+.tk-lq span{font-size:13px;font-weight:600}
+.tk-lq small{font-size:12px;color:var(--muted)}
+.tk-lq.h-vermelho{border-left-color:var(--bad)} .tk-lq.h-amarelo{border-left-color:var(--warn)} .tk-lq.h-verde{border-left-color:var(--ok)} .tk-lq.h-none{border-left-color:var(--none)}
+.tk-ctrl{display:flex;gap:6px;align-items:center}
+.tk-mini{font:inherit;font-size:12px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+.btn.tk-ed{padding:4px 9px;font-size:13px}
+.tk-q-op{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tk-qr{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:8px 10px;cursor:pointer;font-size:13px}
+.tk-qr small{display:block;color:var(--muted);font-size:11.5px}
+.tk-qr input{margin-top:3px;accent-color:var(--accent)}
+.tk-qr.h-vermelho{border-left-color:var(--bad)} .tk-qr.h-amarelo{border-left-color:var(--warn)} .tk-qr.h-verde{border-left-color:var(--ok)} .tk-qr.h-none{border-left-color:var(--none)}
+@media (max-width: 860px){ .tk-leg{grid-template-columns:1fr 1fr} .tk-row{grid-template-columns:22px minmax(0,1fr)} .tk-due,.tk-ctrl{grid-column:2} }
 .tk-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .tk-sel{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
 .tk-list{list-style:none;margin:0;padding:0}
-.tk-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.tk-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
 .tk-row:first-child{border-top:0}
 .tk-ck{width:18px;height:18px;border-radius:5px;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--ok)}
 .tk-row.done .tk-ck{border-color:var(--ok);background:var(--ok-soft)}
@@ -662,7 +677,7 @@ details.sec .prose{border:0;border-top:1px solid var(--line);border-radius:0 0 v
   try { var t = localStorage.getItem("cs-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch(_){}
   var f = document.getElementById("gate-form"), inp = document.getElementById("gate-pass"), err = document.getElementById("gate-err"), btn = f.querySelector("button"), lem = document.getElementById("gate-lem");
   async function abrir(pass){
-    var r = await fetch("data.enc?v=202612010113", {cache: "no-store"}); if (!r.ok) throw new Error("rede");
+    var r = await fetch("data.enc?v=202612010120", {cache: "no-store"}); if (!r.ok) throw new Error("rede");
     var buf = new Uint8Array(await r.arrayBuffer());
     var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
     var key = await crypto.subtle.deriveKey({name: "PBKDF2", salt: buf.slice(0, 16), iterations: 310000, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
