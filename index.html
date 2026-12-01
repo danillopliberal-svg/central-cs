@@ -732,7 +732,7 @@ details.sec .prose{border:0;border-top:1px solid var(--line);border-radius:0 0 v
   }
   // dados do site + números mais recentes da Mavi (mavi.enc, atualizado a cada 2 horas pelo robô)
   async function abrir(pass){
-    var d = await abrirArq("data.enc?v=202612011421", pass);
+    var d = await abrirArq("data.enc?v=202612011449", pass);
     try {
       var m = await abrirArq("mavi.enc?t=" + Date.now(), pass), f = (d.snap.db = d.snap.db || {}).funil = d.snap.db.funil || [];
       var MANUAIS = ["faturamentoMes", "vendasMes", "vendasLista", "fonteVendas"];
