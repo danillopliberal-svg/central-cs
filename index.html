@@ -527,7 +527,7 @@ details.sec .prose{border:0;border-top:1px solid var(--line);border-radius:0 0 v
 .qual-res b{color:var(--ink)}
 .q-mk .et-bar span{background:var(--warn)} .q-cm .et-bar span{background:var(--accent)} .q-ou .et-bar span{background:var(--none)}
 .card.tkc-lista{padding:0;background:none;border:0;box-shadow:none}
-.tkc-row{display:grid;grid-template-columns:34px minmax(0,1fr) 120px 110px 110px 140px;gap:10px;align-items:center;padding:7px 14px;border-top:1px solid var(--line);font-size:13.5px}
+.tkc-row{display:grid;grid-template-columns:34px minmax(0,1fr) 140px 140px;gap:10px;align-items:center;padding:7px 14px;border-top:1px solid var(--line);font-size:13.5px}
 .tkc-cab{border-top:0;color:var(--muted);font-size:12px;font-weight:600;padding-top:10px;padding-bottom:8px}
 .tkc-grupo{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:16px;overflow:hidden}
 .tkc-grupo .tkc-gh{padding:12px 14px}
@@ -559,7 +559,7 @@ details.sec .prose{border:0;border-top:1px solid var(--line);border-radius:0 0 v
 .tkc-add{display:block;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;padding:8px 14px 8px 58px;cursor:pointer;text-align:left}
 .tkc-add:hover{color:var(--accent)}
 .tkc-vaz{padding:8px 14px 8px 58px;color:var(--muted);font-size:13px}
-@media (max-width: 900px){ .tkc-row{grid-template-columns:28px minmax(0,1fr) 120px} .tkc-row>span:nth-child(3),.tkc-row>span:nth-child(5){display:none} .tkc-row>span:nth-child(4){display:none} }
+@media (max-width: 900px){ .tkc-row{grid-template-columns:28px minmax(0,1fr) 120px} .tkc-row>span:nth-child(3){display:none} }
 .tk-leg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .tk-lq{border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:10px 12px;background:var(--panel);display:flex;flex-direction:column;gap:2px}
 .tk-lq b{font-family:var(--f-display);font-size:16px}
@@ -711,7 +711,7 @@ details.sec .prose{border:0;border-top:1px solid var(--line);border-radius:0 0 v
   try { var t = localStorage.getItem("cs-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch(_){}
   var f = document.getElementById("gate-form"), inp = document.getElementById("gate-pass"), err = document.getElementById("gate-err"), btn = f.querySelector("button"), lem = document.getElementById("gate-lem");
   async function abrir(pass){
-    var r = await fetch("data.enc?v=202612010146", {cache: "no-store"}); if (!r.ok) throw new Error("rede");
+    var r = await fetch("data.enc?v=202612010150", {cache: "no-store"}); if (!r.ok) throw new Error("rede");
     var buf = new Uint8Array(await r.arrayBuffer());
     var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
     var key = await crypto.subtle.deriveKey({name: "PBKDF2", salt: buf.slice(0, 16), iterations: 310000, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
