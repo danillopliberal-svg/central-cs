@@ -94,6 +94,27 @@ h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;text-wrap:balance
 .app.mini .uc-btn{width:40px}
 .cu-st{width:8px;height:8px;border-radius:50%;flex:none;background:var(--none)}
 .cu-st.on{background:var(--ok)} .cu-st.off{background:var(--bad)} .cu-st.wait{background:var(--warn)}
+.rk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.rk-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px;position:relative}
+.rk-card.lider{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.rk-top{display:flex;align-items:center;gap:12px}
+.rk-av{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:17px;background:var(--soft);color:var(--ink);flex:none}
+.rk-card.lider .rk-av{background:var(--accent);color:var(--accent-ink)}
+.rk-top h3{font-size:20px;font-weight:800;margin:0}
+.rk-top small{color:var(--muted);font-size:12.5px;display:block}
+.rk-pos{margin-left:auto;text-align:right}
+.rk-pos strong{display:block;font-family:var(--f-display);font-size:30px;font-weight:800;line-height:1}
+.rk-pos small{color:var(--muted);font-size:12px}
+.rk-fun{display:flex;flex-direction:column;gap:9px}
+.rk-st{display:grid;grid-template-columns:120px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13px}
+.rk-st .b{height:22px;border-radius:7px;background:var(--soft);overflow:hidden}
+.rk-st .b span{display:block;height:100%;border-radius:7px;background:var(--accent);min-width:2px}
+.rk-st .n{text-align:right;font-family:var(--f-display);font-weight:800;font-size:16px}
+.rk-cv{margin-left:130px;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:-4px}
+.rk-cv .pill{font-size:11px;padding:1px 8px}
+.rk-tab td.w{font-weight:800;color:var(--accent)}
+.rk-tab td.w::before{content:"🏆 ";}
+@media (max-width: 860px){ .rk-grid{grid-template-columns:minmax(0,1fr)} .rk-cv{margin-left:0} .rk-st{grid-template-columns:96px minmax(0,1fr) 44px} }
 .ven-row{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(0,2.6fr) 130px;gap:14px;align-items:center;padding:12px 4px;border-top:1px solid var(--line)}
 .ven-row:first-child{border-top:0}
 .ven-row .vn b{display:block;font-size:14px;cursor:pointer} .ven-row .vn b:hover{color:var(--accent)}
@@ -614,7 +635,7 @@ details.sec .prose{border:0;border-top:1px solid var(--line);border-radius:0 0 v
   try { var t = localStorage.getItem("cs-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch(_){}
   var f = document.getElementById("gate-form"), inp = document.getElementById("gate-pass"), err = document.getElementById("gate-err"), btn = f.querySelector("button"), lem = document.getElementById("gate-lem");
   async function abrir(pass){
-    var r = await fetch("data.enc?v=202611301852", {cache: "no-store"}); if (!r.ok) throw new Error("rede");
+    var r = await fetch("data.enc?v=202612010048", {cache: "no-store"}); if (!r.ok) throw new Error("rede");
     var buf = new Uint8Array(await r.arrayBuffer());
     var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
     var key = await crypto.subtle.deriveKey({name: "PBKDF2", salt: buf.slice(0, 16), iterations: 310000, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
