@@ -110,6 +110,21 @@ for (const dia of dias) {
 }
 console.log("Dias coletados:", dias.length);
 
+// últimos 7 dias até ontem, direto da Mavi (a soma dos dias conta remarcação mais de uma vez; o intervalo não)
+const menos = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() - n); return x.toISOString().slice(0, 10); };
+if (!manual) {
+  const de7 = menos(ONTEM, 6), chave7 = `${de7}|${ONTEM}`;
+  await espera();
+  const r7 = await get(`/api/v1/central_cs/report?from=${de7}&to=${ONTEM}`);
+  for (const c of r7.clinics || []) {
+    const cart = mapa[c.clinic_id]; if (!cart) continue;
+    const doc = docs.get(`${cart}_${TO.slice(0, 7)}`) || docs.get(`${cart}_${ONTEM.slice(0, 7)}`); if (!doc) continue;
+    const velhas = Object.entries(doc.faixas || {}).filter(([k]) => k.split("|")[1] >= menos(ONTEM, 3));
+    doc.faixas = { ...Object.fromEntries(velhas), [chave7]: diaDe(c) };
+  }
+  console.log("Últimos 7 dias coletados.");
+}
+
 // guarda os últimos 3 meses
 const meses = [...new Set([...docs.values()].map(d => d.mes))].sort().slice(-3);
 const funil = [...docs.values()].filter(d => meses.includes(d.mes));
