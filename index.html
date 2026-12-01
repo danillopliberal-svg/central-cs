@@ -722,13 +722,25 @@ details.sec .prose{border:0;border-top:1px solid var(--line);border-radius:0 0 v
 (function(){
   try { var t = localStorage.getItem("cs-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch(_){}
   var f = document.getElementById("gate-form"), inp = document.getElementById("gate-pass"), err = document.getElementById("gate-err"), btn = f.querySelector("button"), lem = document.getElementById("gate-lem");
-  async function abrir(pass){
-    var r = await fetch("data.enc?v=202612011407", {cache: "no-store"}); if (!r.ok) throw new Error("rede");
+  async function abrirArq(nome, pass){
+    var r = await fetch(nome, {cache: "no-store"}); if (!r.ok) throw new Error("rede");
     var buf = new Uint8Array(await r.arrayBuffer());
     var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
     var key = await crypto.subtle.deriveKey({name: "PBKDF2", salt: buf.slice(0, 16), iterations: 310000, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
     var pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: buf.slice(16, 28)}, key, buf.slice(28));
     return JSON.parse(new TextDecoder().decode(pt));
+  }
+  // dados do site + números mais recentes da Mavi (mavi.enc, atualizado a cada 2 horas pelo robô)
+  async function abrir(pass){
+    var d = await abrirArq("data.enc?v=202612011421", pass);
+    try {
+      var m = await abrirArq("mavi.enc?t=" + Date.now(), pass), f = (d.snap.db = d.snap.db || {}).funil = d.snap.db.funil || [];
+      var MANUAIS = ["faturamentoMes", "vendasMes", "vendasLista", "fonteVendas"];
+      (m.funil || []).forEach(function(x){ var i = f.findIndex(function(y){ return y.__id === x.__id; }), velho = i >= 0 ? f[i] : {}, novo = Object.assign({}, velho, x);
+        MANUAIS.forEach(function(k){ if (velho[k] != null) novo[k] = velho[k]; }); if (i >= 0) f[i] = novo; else f.push(novo); });
+      if (m.coleta) d.snap.coletaMavi = m.coleta;
+    } catch(_){}
+    return d;
   }
   async function entrar(pass, salvo){
     btn.disabled = true; err.textContent = salvo ? "" : "Abrindo…";
