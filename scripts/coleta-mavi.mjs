@@ -75,6 +75,26 @@ for (const c of clinicas) {
   atualizadas++;
 }
 console.log("Clínicas atualizadas:", atualizadas, "| sem correspondência na Central:", semMapa);
+
+// números dia a dia (para o calendário da Central): DIAS=todos coleta cada dia do período; sem isso, só o último dia (ontem)
+const diaDe = c => { const f = c.funnel || {}; const leads = Number(f.leads) || 0, qual = Number(f.qualificados) || 0;
+  const desq = (c.loss_reasons || []).reduce((a, m) => a + (Number(m.total) || 0), 0); const ag = Number(f.agendados) || 0;
+  return { leads, oportunidades: qual, desqualificados: desq, outros: Math.max(0, leads - qual - desq), agendados: ag, consultas: ag, comparecimentos: Number(f.compareceram) || 0, fechamentos: (Number(f.vendas) || 0) + (Number(f.vendas_follow) || 0) }; };
+const dias = [];
+if ((process.env.DIAS || "").trim() === "todos") { for (let d = new Date(FROM + "T12:00:00Z"); iso(d) <= TO; d.setUTCDate(d.getUTCDate() + 1)) dias.push(d.toISOString().slice(0, 10)); }
+else dias.push(TO);
+let nDias = 0;
+for (const dia of dias) {
+  await new Promise(x => setTimeout(x, 6500)); // a API aceita 10 chamadas por minuto
+  const rd = await get(`/api/v1/central_cs/report?from=${dia}&to=${dia}`);
+  for (const c of rd.clinics || []) {
+    const cart = mapa[c.clinic_id]; if (!cart) continue;
+    const doc = snap.db.funil.find(d => d.__id === `${cart}_${MES}`); if (!doc) continue;
+    doc.dias = { ...(doc.dias || {}), [dia]: diaDe(c) };
+  }
+  nDias++;
+}
+console.log("Dias coletados:", nDias);
 snap.coletaMavi = { em: agora, de: FROM, ate: TO };
 
 // criptografa de novo e grava
