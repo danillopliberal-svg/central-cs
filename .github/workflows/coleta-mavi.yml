@@ -12,6 +12,9 @@ on:
       ate:
         description: "Data final (AAAA-MM-DD). Vazio = ontem"
         required: false
+      dias:
+        description: "Dia a dia: escreva todos para coletar cada dia do período (vazio = só o último dia)"
+        required: false
 permissions:
   contents: write
 concurrency:
@@ -32,6 +35,7 @@ jobs:
           CENTRAL_SENHA: ${{ secrets.CENTRAL_SENHA }}
           DE: ${{ inputs.de }}
           ATE: ${{ inputs.ate }}
+          DIAS: ${{ inputs.dias }}
         run: node scripts/coleta-mavi.mjs
       - name: Publicar
         run: |
