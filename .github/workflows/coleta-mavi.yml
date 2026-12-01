@@ -1,7 +1,9 @@
-# Coleta da Mavi para a Central CS. Por enquanto só manual; o agendamento diário
-# será ligado depois da conferência com a Análise Mavi e CRC.
+# Coleta da Mavi para a Central CS: todo dia às 6h (Brasília) e também manual.
+# Sem datas, coleta do dia 1 do mês de ontem até ontem.
 name: Coleta Mavi
 on:
+  schedule:
+    - cron: "0 9 * * *"
   workflow_dispatch:
     inputs:
       de:
